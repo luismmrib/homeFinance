@@ -37,10 +37,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.13'
+          gradle-version: '9.9.3'
 
       - name: Run unit tests
-        run: gradle :shared:allTests :androidApp:testDebugUnitTest
+        run: gradle :shared:testAndroidHostTest :androidApp:testDebugUnitTest
 
       - name: Build debug APK
         run: gradle :androidApp:assembleDebug

@@ -1,10 +1,21 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
 }
 
 kotlin {
-    androidTarget()
+    android {
+        namespace = "org.luismmribeiro.homefinance.shared"
+        compileSdk = 36
+        minSdk = 24
+
+        withHostTest {}
+
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+
     iosArm64()
     iosSimulatorArm64()
 
@@ -14,14 +25,5 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
-    }
-}
-
-android {
-    namespace = "org.luismmribeiro.homefinance.shared"
-    compileSdk = 36
-
-    defaultConfig {
-        minSdk = 24
     }
 }
