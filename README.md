@@ -18,7 +18,7 @@ Aplicação mobile Android, preparada para evolução gradual para iOS através 
 
 ## Executar localmente
 
-Requisitos: JDK 17, Android SDK (API 36) e Gradle 8.14.3.
+Requisitos: JDK 17, Android SDK (API 36) e Gradle 8.13.
 
 Na raiz do projeto:
 
@@ -28,7 +28,7 @@ gradle :androidApp:assembleDebug
 
 O APK de debug será gerado em `androidApp/build/outputs/apk/debug/`.
 
-> O Gradle Wrapper será adicionado numa etapa seguinte. Até lá, a build local requer Gradle 8.14.3 instalado.
+> O Gradle Wrapper será adicionado numa etapa seguinte. Até lá, a build local requer Gradle 8.13 instalado. O AGP 8.11.1 usado neste projeto requer Gradle 8.13; Gradle 9.x não é compatível com esta versão do AGP.
 
 ## Estado
 
